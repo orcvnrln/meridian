@@ -2,14 +2,17 @@ import React from 'react';
 import GlassCard from './GlassCard';
 import PremiumButton from './PremiumButton';
 
-// Placeholder components for the different sections
-const AIChat = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>;
-const LiveNewsFeed = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>;
-const PortfolioGlobe = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>;
-const StatsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>;
-const AlertsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>;
-const SignalCards = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>;
-const Chart = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>;
+// ⚡ Bolt: Memoized placeholder components.
+// These components are static and don't accept props, so they will never
+// need to re-render. React.memo prevents them from re-rendering needlessly
+// if the parent AICommandCenter component were to update, saving render cycles.
+const AIChat = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>);
+const LiveNewsFeed = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>);
+const PortfolioGlobe = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>);
+const StatsPanel = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>);
+const AlertsPanel = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>);
+const SignalCards = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>);
+const Chart = React.memo(() => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>);
 
 
 const AICommandCenter = () => {
