@@ -1,6 +1,9 @@
 import React from 'react';
 
-const PremiumButton = ({ children, className = '', onClick, isLoading = false, ...props }) => {
+const PremiumButton = React.memo(({ children, className = '', onClick, isLoading = false, ...props }) => {
+  // This component is wrapped in React.memo to prevent unnecessary re-renders.
+  // It will only re-render if its props change, which is a useful optimization
+  // in forms or components with frequently changing state.
   const combinedClassName = [
     'px-6 py-3',
     'font-semibold text-text-primary',
@@ -37,6 +40,6 @@ const PremiumButton = ({ children, className = '', onClick, isLoading = false, .
       )}
     </button>
   );
-};
+});
 
 export default PremiumButton;
