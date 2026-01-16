@@ -55,4 +55,8 @@ const AICommandCenter = () => {
   );
 };
 
-export default AICommandCenter;
+// ⚡ Bolt: By wrapping the component in React.memo, we prevent it from re-rendering
+// if its parent component updates but this component's props remain unchanged.
+// Since AICommandCenter is a large, top-level component with no props, this is a
+// safe and effective optimization to prevent wasted render cycles.
+export default React.memo(AICommandCenter);
