@@ -2,14 +2,18 @@ import React from 'react';
 import GlassCard from './GlassCard';
 import PremiumButton from './PremiumButton';
 
-// Placeholder components for the different sections
-const AIChat = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>;
-const LiveNewsFeed = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>;
-const PortfolioGlobe = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>;
-const StatsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>;
-const AlertsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>;
-const SignalCards = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>;
-const Chart = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>;
+// ⚡ Bolt Optimization:
+// These components are defined as constant JSX elements instead of functional components.
+// Since they are purely static (no props, no state), this prevents React from needing
+// to execute a function call for each one on every render of AICommandCenter.
+// This is a micro-optimization that reduces render overhead.
+const AIChat = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>;
+const LiveNewsFeed = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>;
+const PortfolioGlobe = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>;
+const StatsPanel = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>;
+const AlertsPanel = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>;
+const SignalCards = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>;
+const Chart = <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>;
 
 
 const AICommandCenter = () => {
@@ -23,29 +27,29 @@ const AICommandCenter = () => {
       <div className="grid grid-cols-12 gap-8">
         {/* Main large components */}
         <div className="col-span-12 lg:col-span-8">
-          <Chart />
+          {Chart}
         </div>
         <div className="col-span-12 lg:col-span-4">
-          <AIChat />
+          {AIChat}
         </div>
 
         {/* Medium-sized components */}
         <div className="col-span-12 md:col-span-6 lg:col-span-4">
-          <LiveNewsFeed />
+          {LiveNewsFeed}
         </div>
         <div className="col-span-12 md:col-span-6 lg:col-span-4">
-          <PortfolioGlobe />
+          {PortfolioGlobe}
         </div>
         <div className="col-span-12 md:col-span-6 lg:col-span-4">
-          <AlertsPanel />
+          {AlertsPanel}
         </div>
 
         {/* Small/Stats components */}
         <div className="col-span-12 lg:col-span-12">
-          <StatsPanel />
+          {StatsPanel}
         </div>
         <div className="col-span-12 lg:col-span-12">
-          <SignalCards />
+          {SignalCards}
         </div>
       </div>
       <div className="mt-8 flex justify-center">
