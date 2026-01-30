@@ -1,6 +1,6 @@
-import React from 'react';
+import { memo } from 'react';
 
-const PremiumButton = ({ children, className = '', onClick, isLoading = false, ...props }) => {
+const PremiumButton = memo(({ children, className = '', onClick, isLoading = false, ...props }) => {
   const combinedClassName = [
     'px-6 py-3',
     'font-semibold text-text-primary',
@@ -37,6 +37,8 @@ const PremiumButton = ({ children, className = '', onClick, isLoading = false, .
       )}
     </button>
   );
-};
+});
+
+PremiumButton.displayName = 'PremiumButton';
 
 export default PremiumButton;
