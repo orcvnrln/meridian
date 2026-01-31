@@ -1,15 +1,37 @@
-import React from 'react';
+import React, { memo } from 'react';
 import GlassCard from './GlassCard';
 import PremiumButton from './PremiumButton';
 
 // Placeholder components for the different sections
-const AIChat = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>;
-const LiveNewsFeed = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>;
-const PortfolioGlobe = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>;
-const StatsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>;
-const AlertsPanel = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>;
-const SignalCards = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>;
-const Chart = () => <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>;
+// Memoizing these components prevents unnecessary re-renders when the parent AICommandCenter updates.
+// Each component is a self-contained section of the dashboard.
+const AIChat = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">AI Chat</h2></GlassCard>;
+});
+
+const LiveNewsFeed = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Live News Feed</h2></GlassCard>;
+});
+
+const PortfolioGlobe = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">3D Portfolio Globe</h2></GlassCard>;
+});
+
+const StatsPanel = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Stats Panel</h2></GlassCard>;
+});
+
+const AlertsPanel = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Alerts Panel</h2></GlassCard>;
+});
+
+const SignalCards = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Signal Cards</h2></GlassCard>;
+});
+
+const Chart = memo(() => {
+  return <GlassCard className="p-6 h-full"><h2 className="text-h2 font-semibold">Chart</h2></GlassCard>;
+});
 
 
 const AICommandCenter = () => {
