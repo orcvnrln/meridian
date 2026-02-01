@@ -1,21 +1,30 @@
 import React from 'react';
 
+/**
+ * ⚡ BOLT: Hoisting static classes prevents unnecessary string join operations
+ * and memory allocations during component re-renders.
+ */
+const BASE_CLASSES = [
+  'px-6 py-3',
+  'font-semibold text-text-primary',
+  'bg-gradient-to-r from-sky-500 to-sky-600',
+  'rounded-xl',
+  'shadow-[0_4px_12px_rgba(14,165,233,0.2)]',
+  /**
+   * ⚡ BOLT: Using a specific transition property class instead of 'all'
+   * to minimize browser style recalculation and layout overhead.
+   */
+  'transition-premium duration-300',
+  'hover:-translate-y-0.5',
+  'hover:shadow-[0_8px_24px_rgba(14,165,233,0.3)]',
+  'active:translate-y-px',
+  'active:shadow-[0_2px_8px_rgba(14,165,233,0.2)]',
+  'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary focus:ring-sky-500',
+  'disabled:opacity-70 disabled:cursor-not-allowed',
+].join(' ');
+
 const PremiumButton = ({ children, className = '', onClick, isLoading = false, ...props }) => {
-  const combinedClassName = [
-    'px-6 py-3',
-    'font-semibold text-text-primary',
-    'bg-gradient-to-r from-sky-500 to-sky-600',
-    'rounded-xl',
-    'shadow-[0_4px_12px_rgba(14,165,233,0.2)]',
-    'transition-all duration-300',
-    'hover:-translate-y-0.5',
-    'hover:shadow-[0_8px_24px_rgba(14,165,233,0.3)]',
-    'active:translate-y-px',
-    'active:shadow-[0_2px_8px_rgba(14,165,233,0.2)]',
-    'focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-bg-primary focus:ring-sky-500',
-    'disabled:opacity-70 disabled:cursor-not-allowed',
-    className,
-  ].join(' ');
+  const combinedClassName = className ? `${BASE_CLASSES} ${className}` : BASE_CLASSES;
 
   return (
     <button

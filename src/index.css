@@ -36,7 +36,11 @@ body {
     );
     border-color: rgba(148, 163, 184, 0.2);
     transform: translateY(-2px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* ⚡ BOLT: Optimized transition by targeting specific properties instead of 'all'.
+       This reduces style recalculation overhead during animations. */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .premium-glow {
@@ -50,5 +54,11 @@ body {
       0 0 30px rgba(14, 165, 233, 0.25),
       0 0 60px rgba(14, 165, 233, 0.12);
     transition: box-shadow 0.4s ease;
+  }
+
+  /* ⚡ BOLT: Specific transition property class to avoid the performance cost of 'transition: all'
+     and the composition issues with multiple Tailwind transition classes. */
+  .transition-premium {
+    transition-property: transform, box-shadow;
   }
 }
