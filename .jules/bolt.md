@@ -1,0 +1,3 @@
+## 2025-05-22 - CSS Transition Performance and Hoisting
+**Learning:** Using `transition: all` is a significant performance bottleneck as it forces the browser to monitor all properties for changes. Specifically targeting properties like `transform` and `box-shadow` allows the browser to optimize the animation on the compositor thread. Additionally, hoisting static JSX elements and strings outside of React components avoids unnecessary allocations and `createElement` calls during re-renders.
+**Action:** Always prefer specific transition properties over `all` and hoist static content that doesn't depend on component props or state.
