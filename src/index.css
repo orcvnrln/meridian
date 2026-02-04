@@ -36,7 +36,10 @@ body {
     );
     border-color: rgba(148, 163, 184, 0.2);
     transform: translateY(-2px);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    /* Optimized: transition only specific properties to reduce layout/paint overhead */
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                background 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+                border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
   .premium-glow {
